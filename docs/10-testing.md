@@ -49,10 +49,8 @@ requests share the transaction of the test. Port 8000 must be free. TLS is not t
 the client only treats the address as https, so that it returns the `sid`
 cookie.
 
-- success: status code and the response body
-- every application error of the endpoint: status code and `message_id`,
-  and that nothing was stored
-- a request without signing in is rejected
+- one success test per endpoint: status code and the response body, no
+  error cases
 
 
 ### B. Unit
