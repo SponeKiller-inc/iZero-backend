@@ -8,7 +8,7 @@
 | Auth | `app/domain/auth` | Role, RolePermission, PermissionCode |
 | Session | `app/domain/session` | Session, SessionLog, RefreshToken |
 | Modules | `app/domain/modules` | Module, ModuleGroup |
-| Customers | `app/domain/customers` | Customer |
+| Customers | `app/domain/customers` | Customer, CustomerPerson, CustomerBankAccount |
 | Persons | `app/domain/persons` | Person, NaturalPerson, Entrepreneur, Company |
 | Addresses | `app/domain/addresses` | Address, AddressType |
 | Bank | `app/domain/bank` | Bank, BankAccount |

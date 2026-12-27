@@ -10,7 +10,7 @@ All responses use the `ResponseContainer` envelope ([schemas/base.py](../app/inf
 
 ```json
 {
-  "message_id": 1000001,
+  "message_id": 100001,
   "message": "optional text",
   "data": null
 }
@@ -40,34 +40,40 @@ Defined in [schemas/message_id.py](../app/infrastructure/api/schemas/message_id.
 
 | Code | Constant | Meaning |
 |------|----------|---------|
-| 1000001 | `USER_NOT_FOUND` | User not found |
-| 1000002 | `USER_ALREADY_EXISTS` | User with this e-mail / provider account already exists |
-| 1000003 | `USER_CANNOT_BE_DELETED` | User is protected (bootstrap admin) |
-| 1000004 | `USER_INVALID_CURRENT_PASSWORD` | Current password is wrong |
-| 1000005 | `USER_PASSWORD_TOO_SHORT` | New password is shorter than 8 characters |
-| 1000006 | `USER_PASSWORD_TOO_LONG` | New password is longer than 128 characters |
-| 1000007 | `USER_PASSWORD_SAME_AS_CURRENT` | New password equals the current one |
-| 1000008 | `USER_PASSWORD_CHANGE_NOT_SUPPORTED` | Account has no password (registered via Google) |
-| 1000009 | `USER_PASSWORD_CONFIRMATION_MISMATCH` | Password confirmation differs from the new password |
-| 1000010 | `USER_INVALID_ID` | `user_id` in the path is not a number (400) |
-| 2000001 | `AUTH_NOT_AUTHENTICATED` | User is not authenticated |
-| 2000002 | `AUTH_NOT_AUTHORIZED` | User lacks permission |
-| 2000003 | `AUTH_NOT_ACCESS` | Access denied |
-| 2000004 | `AUTH_IDENTITY_PROVIDER_FAILED` | External identity provider rejected the token |
-| 4000001 | `MODULE_GROUP_NOT_FOUND` | Module group does not exist |
-| 5000001 | `ADDRESS_NOT_FOUND` | Address does not exist |
-| 5000002 | `ADDRESS_TYPE_NOT_FOUND` | Address type does not exist |
-| 6000001 | `BANK_NOT_FOUND` | Bank is not in the bank catalogue |
-| 6010001 | `BANK_ACCOUNT_NOT_FOUND` | User has no bank account |
-| 6010002 | `BANK_ACCOUNT_ALREADY_EXISTS` | User already has a bank account |
-| 6010003 | `BANK_ACCOUNT_VALIDATION_FAILED` | Bank account violates the bank account rules (`BankAccountValidationError` — invalid format of account prefix, account number or IBAN, empty owner name, IBAN is not a Czech one) |
-| 7000001 | `PERSON_NOT_FOUND` | User has no person, or the assigned person's details do not exist |
-| 7000002 | `PERSON_ALREADY_EXISTS` | User already has a person |
-| 7000003 | `PERSON_TYPE_CHANGE_NOT_ALLOWED` | Changed details belong to another person type than the user's person has |
-| 7000004 | `PERSON_VALIDATION_FAILED` | Person details violate the person rules (`PersonValidationError` — invalid IČO or VAT ID, empty name, age under 18, unknown title or legal form, VAT payer without VAT ID) |
-| 8000001 | `PHONE_VALIDATION_FAILED` | Phone violates the phone rules (`PhoneValidationError` — incomplete phone, unknown calling code, number that is not a Czech 9-digit number) |
-| 8010001 | `EMAIL_VALIDATION_FAILED` | E-mail address has invalid format (`EmailValidationError`) |
-| 9000001 | `SYSTEM_INTERNAL_FAIL` | Unexpected server error |
+| 100001 | `USER_NOT_FOUND` | User not found |
+| 100002 | `USER_ALREADY_EXISTS` | User with this e-mail / provider account already exists |
+| 100003 | `USER_CANNOT_BE_DELETED` | User is protected (bootstrap admin) |
+| 100004 | `USER_INVALID_CURRENT_PASSWORD` | Current password is wrong |
+| 100005 | `USER_PASSWORD_TOO_SHORT` | New password is shorter than 8 characters |
+| 100006 | `USER_PASSWORD_TOO_LONG` | New password is longer than 128 characters |
+| 100007 | `USER_PASSWORD_SAME_AS_CURRENT` | New password equals the current one |
+| 100008 | `USER_PASSWORD_CHANGE_NOT_SUPPORTED` | Account has no password (registered via Google) |
+| 100009 | `USER_PASSWORD_CONFIRMATION_MISMATCH` | Password confirmation differs from the new password |
+| 100010 | `USER_INVALID_ID` | `user_id` in the path is not a number (400) |
+| 200001 | `AUTH_NOT_AUTHENTICATED` | User is not authenticated |
+| 200002 | `AUTH_NOT_AUTHORIZED` | User lacks permission |
+| 200003 | `AUTH_NOT_ACCESS` | Access denied |
+| 200004 | `AUTH_IDENTITY_PROVIDER_FAILED` | External identity provider rejected the token |
+| 400001 | `MODULE_GROUP_NOT_FOUND` | Module group does not exist |
+| 500001 | `ADDRESS_NOT_FOUND` | Address does not exist |
+| 500002 | `ADDRESS_TYPE_NOT_FOUND` | Address type does not exist |
+| 600001 | `BANK_NOT_FOUND` | Bank is not in the bank catalogue |
+| 601001 | `BANK_ACCOUNT_NOT_FOUND` | User has no bank account |
+| 601002 | `BANK_ACCOUNT_ALREADY_EXISTS` | User already has a bank account |
+| 601003 | `BANK_ACCOUNT_VALIDATION_FAILED` | Bank account violates the bank account rules (`BankAccountValidationError` — invalid format of account prefix, account number or IBAN, empty owner name, IBAN is not a Czech one) |
+| 700001 | `PERSON_NOT_FOUND` | User has no person, or the assigned person's details do not exist |
+| 700002 | `PERSON_ALREADY_EXISTS` | User already has a person |
+| 700003 | `PERSON_TYPE_CHANGE_NOT_ALLOWED` | Changed details belong to another person type than the user's person has |
+| 700004 | `PERSON_VALIDATION_FAILED` | Person details violate the person rules (`PersonValidationError` — invalid IČO or VAT ID, empty name, age under 18, unknown title or legal form, VAT payer without VAT ID) |
+| 800001 | `PHONE_VALIDATION_FAILED` | Phone violates the phone rules (`PhoneValidationError` — incomplete phone, unknown calling code, number that is not a Czech 9-digit number) |
+| 801001 | `EMAIL_VALIDATION_FAILED` | E-mail address has invalid format (`EmailValidationError`) |
+| 900001 | `CUSTOMER_NOT_FOUND` | Customer does not exist |
+| 900002 | `CUSTOMER_INACTIVE` | Customer has been disabled |
+| 901001 | `CUSTOMER_BANK_ACCOUNT_NOT_FOUND` | Customer has no bank account |
+| 901002 | `CUSTOMER_BANK_ACCOUNT_ALREADY_EXISTS` | Customer already has a bank account |
+| 902001 | `CUSTOMER_PERSON_NOT_FOUND` | Customer has no person |
+| 902002 | `CUSTOMER_PERSON_ALREADY_EXISTS` | Customer already has a person |
+| 9900001 | `SYSTEM_INTERNAL_FAIL` | Unexpected server error |
 
 When adding a new code, add a row to this table.
 
@@ -155,6 +161,51 @@ TODO: document the endpoints in [endpoints/user](../app/infrastructure/api/endpo
   authenticated caller, `USER_INVALID_ID` (400), `PERSON_NOT_FOUND` (404), `PERSON_ALREADY_EXISTS` (409, POST),
   `PERSON_TYPE_CHANGE_NOT_ALLOWED` (409, PUT), `ADDRESS_NOT_FOUND`, `ADDRESS_TYPE_NOT_FOUND` (404, POST, PUT), `PERSON_VALIDATION_FAILED`, `PHONE_VALIDATION_FAILED`,
   `EMAIL_VALIDATION_FAILED` (400).
+
+### Customers — `/api/customers`
+
+Implemented in [endpoints/customer](../app/infrastructure/api/endpoints/customer), use-cases in
+[use_cases/customers](../app/application/use_cases/customers).
+
+#### `POST /api/customers`
+
+- **Purpose:** Create a customer (`CreateCustomer` use-case). Every POST creates another active customer without any
+  input. The person and bank account endpoints below work only with an active customer; a disabled customer
+  (`customers.is_active = false`) cannot be used or changed.
+- **Authentication:** authenticated, `@authorize(EntityType.CUSTOMERS, UseCase.CUSTOMERS_CREATE)`
+  (granted to the regular role by `SeedDefaultRolePermissions`).
+- **Input:** no body.
+- **Response:** `CustomerSchemaOut` ([schemas/customer/customer.py](../app/infrastructure/api/schemas/customer/customer.py)) —
+  `id`, `is_active`; `201 Created`.
+- **Errors:** `AUTH_NOT_AUTHENTICATED` (401), `AUTH_NOT_ACCESS` (403). The endpoints below also answer
+  `CUSTOMER_NOT_FOUND` (404) for an unknown customer and `CUSTOMER_INACTIVE` (409) for a disabled one.
+
+#### `GET | POST | PUT /api/customers/{customer_id}/person`
+
+- **Purpose:** View, add and change the person details of an active customer (`RetrieveCustomerPerson`,
+  `AddCustomerPerson`, `ChangeCustomerPerson` use-cases). A customer has at most one person, assigned through
+  `customer_persons`; the person type cannot be changed once added. The details are managed by the Person module.
+- **Authentication:** authenticated, `@authorize(EntityType.CUSTOMERS, UseCase.CUSTOMERS_RETRIEVE_PERSON | CUSTOMERS_ADD_PERSON | CUSTOMERS_CHANGE_PERSON)`.
+- **Input (POST, PUT):** `CustomerPersonSchemaIn` ([schemas/customer/customer_person.py](../app/infrastructure/api/schemas/customer/customer_person.py)),
+  the same body as `UserPersonSchemaIn`.
+- **Response:** `CustomerPersonSchemaOut`, based on `PersonSchemaOut`. `200` (GET, PUT), `201` (POST).
+- **Errors:** the customer errors above, `CUSTOMER_PERSON_NOT_FOUND` (404, GET, PUT, the customer has no person),
+  `PERSON_NOT_FOUND` (404, the assigned person's details do not exist), `CUSTOMER_PERSON_ALREADY_EXISTS` (409, POST), `PERSON_TYPE_CHANGE_NOT_ALLOWED` (409, PUT), `ADDRESS_NOT_FOUND`,
+  `ADDRESS_TYPE_NOT_FOUND` (404), `PERSON_VALIDATION_FAILED`, `PHONE_VALIDATION_FAILED`, `EMAIL_VALIDATION_FAILED` (400).
+
+#### `GET | POST | PUT /api/customers/{customer_id}/bank-account`
+
+- **Purpose:** View, add and change the bank account of an active customer (`RetrieveCustomerBankAccount`,
+  `AddCustomerBankAccount`, `ChangeCustomerBankAccount` use-cases). A customer can have only one bank account,
+  assigned through `customer_bank_accounts`.
+- **Authentication:** authenticated, `@authorize(EntityType.CUSTOMERS, UseCase.CUSTOMERS_RETRIEVE_BANK_ACCOUNT | CUSTOMERS_ADD_BANK_ACCOUNT | CUSTOMERS_CHANGE_BANK_ACCOUNT)`.
+- **Input (POST, PUT):** `CustomerBankAccountSchemaIn` ([schemas/customer/customer_bank_account.py](../app/infrastructure/api/schemas/customer/customer_bank_account.py)) —
+  `bank_id`, `owner_name`, `account_prefix` (default `000000`), `account_number`, `iban`.
+- **Response:** `CustomerBankAccountSchemaOut` — `id`, `owner_name`, `account_prefix`, `account_number`, `iban`, `bank`.
+  `200` (GET, PUT), `201` (POST).
+- **Errors:** the customer errors above, `CUSTOMER_BANK_ACCOUNT_NOT_FOUND` (404, the customer has no bank account),
+  `BANK_ACCOUNT_NOT_FOUND` (404, the assigned bank account does not exist),
+  `CUSTOMER_BANK_ACCOUNT_ALREADY_EXISTS` (409, POST), `BANK_NOT_FOUND` (404), `BANK_ACCOUNT_VALIDATION_FAILED` (400).
 
 ### Modules — `/api/modules`
 
