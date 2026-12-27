@@ -5,7 +5,7 @@
 | Folder | What it checks |
 |--------|----------------|
 | `tests/unit/domain` | Validation rules and invariants of the entities and value objects |
-| `tests/unit/application` | The use cases with the real repositories and use cases of other modules against the test database: results, stored data and errors |
+| `tests/unit/application` | The use cases with the real repositories and use cases of other modules against the test database: one success test per action (add, change, retrieve, remove), no edge cases |
 | `tests/e2e` | The HTTP contract: status codes, response bodies, `message_id` values |
 
 The tests run against the PostgreSQL database `izero_test` on the server of
@@ -54,8 +54,6 @@ cookie.
   and that nothing was stored
 - a request without signing in is rejected
 
-The middleware has its own tests in `tests/e2e/middleware/`
-(`test_authenticate.py`, `test_sid.py`, `test_http_audit.py`).
 
 ### B. Unit
 
@@ -66,7 +64,7 @@ own; the use case tests and the E2E tests run them against the test database:
 | Folder | Test file | What it checks |
 |--------|-----------|----------------|
 | `tests/unit/domain/<module>` | `test_<entity>.py` | Validation and invariants of the entity |
-| `tests/unit/application/<module>` | `test_<use case group>.py` | Results, stored data and errors of the use cases |
+| `tests/unit/application/<module>` | `test_<use case group>.py` | One success test per use case, no edge cases |
 
 ## Running tests
 
