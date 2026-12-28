@@ -7,7 +7,10 @@ from app.infrastructure.api.schemas.person.person_address import (
 
 
 class EntrepreneurSchemaIn(BaseModel):
-    """Schema carrying entrepreneur details."""
+    """Schema carrying entrepreneur details; unknown fields are rejected so
+    that an invalid company is not accepted as an entrepreneur."""
+
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     registration_number: str

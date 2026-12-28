@@ -43,8 +43,8 @@ Every layer of a new feature gets its tests. Rules for all of them:
 
 `tests/e2e/<module>/test_<endpoint group>.py` - the HTTP contract through
 real HTTP requests (`httpx`) to the application served by uvicorn, with the
-real middleware chain, authorization, use cases and repositories (copy
-`tests/e2e/customer/`). Uvicorn runs in a thread of the test run, so the
+real middleware chain, authorization, use cases and repositories.
+Uvicorn runs in a thread of the test run, so the
 requests share the transaction of the test. Port 8000 must be free. TLS is not tested:
 the client only treats the address as https, so that it returns the `sid`
 cookie.
