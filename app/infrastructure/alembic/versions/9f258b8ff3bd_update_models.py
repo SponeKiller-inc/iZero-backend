@@ -41,7 +41,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('ruian_id')
+    sa.UniqueConstraint('ruian_id', name=op.f('addresses_ruian_id_key'))
     )
     op.create_table('banks',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -53,8 +53,8 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('code'),
-    sa.UniqueConstraint('swift_code')
+    sa.UniqueConstraint('code', name=op.f('banks_code_key')),
+    sa.UniqueConstraint('swift_code', name=op.f('banks_swift_code_key'))
     )
     op.create_table('countries',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -63,7 +63,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('code')
+    sa.UniqueConstraint('code', name=op.f('countries_code_key'))
     )
     op.create_table('emails',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -71,7 +71,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('address')
+    sa.UniqueConstraint('address', name=op.f('emails_address_key'))
     )
     op.create_table('entity_types',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -79,7 +79,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('name')
+    sa.UniqueConstraint('name', name=op.f('entity_types_name_key'))
     )
     op.create_table('module_groups',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -88,7 +88,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_module_groups_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_module_groups_valid_dates')),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('phones',
@@ -97,7 +97,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('number')
+    sa.UniqueConstraint('number', name=op.f('phones_number_key'))
     )
     op.create_table('roles',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -106,7 +106,7 @@ def upgrade() -> None:
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('name')
+    sa.UniqueConstraint('name', name=op.f('roles_name_key'))
     )
     op.create_table('titles',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -115,7 +115,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_titles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_titles_valid_dates')),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('users',
@@ -126,10 +126,10 @@ def upgrade() -> None:
     sa.Column('password', sa.String(), nullable=True),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint("provider != 'local' OR password IS NOT NULL", name='chk_need_fill_password'),
-    sa.CheckConstraint("provider = 'local' OR provider_user_id IS NOT NULL", name='chk_need_fill_provider_user_id'),
+    sa.CheckConstraint("provider != 'local' OR password IS NOT NULL", name=op.f('chk_need_fill_password')),
+    sa.CheckConstraint("provider = 'local' OR provider_user_id IS NOT NULL", name=op.f('chk_need_fill_provider_user_id')),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('email')
+    sa.UniqueConstraint('email', name=op.f('users_email_key'))
     )
     op.create_table('bank_accounts',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -152,7 +152,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_bank_addresses_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_bank_addresses_valid_dates')),
     sa.ForeignKeyConstraint(['address_id'], ['addresses.id'], ),
     sa.ForeignKeyConstraint(['address_type_id'], ['address_types.id'], ),
     sa.ForeignKeyConstraint(['bank_id'], ['banks.id'], ),
@@ -174,7 +174,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_modules_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_modules_valid_dates')),
     sa.ForeignKeyConstraint(['module_group_id'], ['module_groups.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
@@ -187,7 +187,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_prefix_titles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_prefix_titles_valid_dates')),
     sa.ForeignKeyConstraint(['title_id'], ['titles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
@@ -200,7 +200,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_role_permission_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_role_permission_valid_dates')),
     sa.ForeignKeyConstraint(['role_id'], ['roles.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
@@ -213,7 +213,7 @@ def upgrade() -> None:
     sa.Column('expired_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('expired_at > now()', name='ck_expired_at_in_future'),
+    sa.CheckConstraint('expired_at > now()', name=op.f('ck_expired_at_in_future')),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
@@ -226,7 +226,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_suffix_titles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_suffix_titles_valid_dates')),
     sa.ForeignKeyConstraint(['title_id'], ['titles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
@@ -239,7 +239,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_addresses_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_addresses_valid_dates')),
     sa.ForeignKeyConstraint(['address_id'], ['addresses.id'], ),
     sa.ForeignKeyConstraint(['address_type_id'], ['address_types.id'], ),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ),
@@ -253,7 +253,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_roles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_roles_valid_dates')),
     sa.ForeignKeyConstraint(['role_id'], ['roles.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
@@ -266,7 +266,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_titles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_titles_valid_dates')),
     sa.ForeignKeyConstraint(['title_id'], ['titles.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
@@ -286,7 +286,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['email_id'], ['emails.id'], ),
     sa.ForeignKeyConstraint(['phone_id'], ['phones.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('customer_id')
+    sa.UniqueConstraint('customer_id', name=op.f('business_customers_customer_id_key'))
     )
     op.create_table('customer_addresses',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -297,7 +297,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_customer_addresses_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_customer_addresses_valid_dates')),
     sa.ForeignKeyConstraint(['address_id'], ['addresses.id'], ),
     sa.ForeignKeyConstraint(['address_type_id'], ['address_types.id'], ),
     sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ),
@@ -311,7 +311,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_customer_bank_accounts_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_customer_bank_accounts_valid_dates')),
     sa.ForeignKeyConstraint(['bank_account_id'], ['bank_accounts.id'], ),
     sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ),
     sa.PrimaryKeyConstraint('id')
@@ -324,7 +324,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_customer_titles_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_customer_titles_valid_dates')),
     sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['title_id'], ['titles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
@@ -345,7 +345,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['phone_id'], ['phones.id'], ),
     sa.ForeignKeyConstraint(['title_id'], ['titles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('customer_id')
+    sa.UniqueConstraint('customer_id', name=op.f('individual_customers_customer_id_key'))
     )
     op.create_table('proprietor_customers',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -362,7 +362,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['email_id'], ['emails.id'], ),
     sa.ForeignKeyConstraint(['phone_id'], ['phones.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('customer_id')
+    sa.UniqueConstraint('customer_id', name=op.f('proprietor_customers_customer_id_key'))
     )
     op.create_table('refresh_token',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -371,7 +371,7 @@ def upgrade() -> None:
     sa.Column('expired_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('expired_at > now()', name='ck_expired_at_in_future'),
+    sa.CheckConstraint('expired_at > now()', name=op.f('ck_expired_at_in_future')),
     sa.ForeignKeyConstraint(['session_id'], ['sessions.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
@@ -392,7 +392,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_bank_accounts_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_bank_accounts_valid_dates')),
     sa.ForeignKeyConstraint(['bank_account_id'], ['bank_accounts.id'], ),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ),
     sa.PrimaryKeyConstraint('id')
@@ -405,11 +405,11 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_customers_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_customers_valid_dates')),
     sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('customer_id')
+    sa.UniqueConstraint('customer_id', name=op.f('user_customers_customer_id_key'))
     )
     op.create_table('user_modules',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -419,7 +419,7 @@ def upgrade() -> None:
     sa.Column('valid_to', sa.DateTime(timezone=True), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
-    sa.CheckConstraint('valid_to > valid_from', name='ck_user_modules_valid_dates'),
+    sa.CheckConstraint('valid_to > valid_from', name=op.f('ck_user_modules_valid_dates')),
     sa.ForeignKeyConstraint(['module_id'], ['modules.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
