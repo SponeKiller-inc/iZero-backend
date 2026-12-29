@@ -50,10 +50,17 @@ Defined in [schemas/message_id.py](../app/infrastructure/api/schemas/message_id.
 | 1000008 | `USER_PASSWORD_CHANGE_NOT_SUPPORTED` | Account has no password (registered via Google) |
 | 1000009 | `USER_PASSWORD_CONFIRMATION_MISMATCH` | Password confirmation differs from the new password |
 | 1000010 | `USER_INVALID_ID` | `user_id` in the path is not a number (400) |
+| 1010001 | `USER_CUSTOMER_NOT_FOUND` | Customer is not assigned to the user |
 | 2000001 | `AUTH_NOT_AUTHENTICATED` | User is not authenticated |
 | 2000002 | `AUTH_NOT_AUTHORIZED` | User lacks permission |
 | 2000003 | `AUTH_NOT_ACCESS` | Access denied |
 | 2000004 | `AUTH_IDENTITY_PROVIDER_FAILED` | External identity provider rejected the token |
+| 3000001 | `CUSTOMER_NOT_FOUND` | Customer does not exist |
+| 3000002 | `CUSTOMER_INACTIVE` | Customer has been disabled |
+| 3010001 | `CUSTOMER_BANK_ACCOUNT_NOT_FOUND` | Customer has no bank account |
+| 3010002 | `CUSTOMER_BANK_ACCOUNT_ALREADY_EXISTS` | Customer already has a bank account |
+| 3020001 | `CUSTOMER_PERSON_NOT_FOUND` | Customer has no person |
+| 3020002 | `CUSTOMER_PERSON_ALREADY_EXISTS` | Customer already has a person |
 | 4000001 | `MODULE_GROUP_NOT_FOUND` | Module group does not exist |
 | 5000001 | `ADDRESS_NOT_FOUND` | Address does not exist |
 | 5000002 | `ADDRESS_TYPE_NOT_FOUND` | Address type does not exist |
@@ -155,6 +162,59 @@ TODO: document the endpoints in [endpoints/user](../app/infrastructure/api/endpo
   authenticated caller, `USER_INVALID_ID` (400), `PERSON_NOT_FOUND` (404), `PERSON_ALREADY_EXISTS` (409, POST),
   `PERSON_TYPE_CHANGE_NOT_ALLOWED` (409, PUT), `ADDRESS_NOT_FOUND`, `ADDRESS_TYPE_NOT_FOUND` (404, POST, PUT), `PERSON_VALIDATION_FAILED`, `PHONE_VALIDATION_FAILED`,
   `EMAIL_VALIDATION_FAILED` (400).
+
+#### `GET | POST /api/users/{user_id}/customers`
+
+- **Purpose:** List the active customers of the user `user_id` and create a new one (`RetrieveUserCustomers`,
+  `CreateUserCustomer` use-cases). A created customer is assigned to the user through `user_customers`; the assignment
+  cannot be changed. Customers are reachable only through the user they are assigned to, the Customer module has no
+  endpoints of its own.
+- **Authentication:** authenticated, `@authorize(EntityType.CUSTOMERS, UseCase.CUSTOMERS_RETRIEVE_USER_CUSTOMERS | CUSTOMERS_CREATE_USER_CUSTOMER)`
+  (granted to the regular role by `SeedDefaultRolePermissions`). `user_id` must be the authenticated caller.
+- **Input:** no body.
+- **Response:** `UserCustomerSchemaOut` ([schemas/user/customers/customer.py](../app/infrastructure/api/schemas/user/customers/customer.py)) —
+  `id`, `is_active`; a list with `200` (GET, empty when the user has no customers), a single customer with `201` (POST).
+- **Errors:** `AUTH_NOT_AUTHENTICATED` (401), `AUTH_NOT_ACCESS` (403), `AUTH_NOT_AUTHORIZED` (403) if `user_id` is not the
+  authenticated caller, `USER_INVALID_ID` (400). The endpoints below also answer `USER_CUSTOMER_NOT_FOUND` (404)
+  for a customer that is not assigned to the user and `CUSTOMER_INACTIVE` (409) for a disabled one.
+
+#### `DELETE /api/users/{user_id}/customers/{customer_id}`
+
+- **Purpose:** Delete the user's customer (`DeleteUserCustomer` use-case) — sets `customers.is_active = false`, no rows
+  are removed. A disabled customer cannot be used or changed.
+- **Authentication:** as above, `UseCase.CUSTOMERS_DELETE_USER_CUSTOMER`.
+- **Input:** path parameters only.
+- **Response:** `204 No Content`.
+- **Errors:** the customer errors above.
+
+#### `GET | POST | PUT /api/users/{user_id}/customers/{customer_id}/person`
+
+- **Purpose:** View, add and change the person details of the user's customer (`RetrieveUserCustomerPerson`,
+  `AddUserCustomerPerson`, `ChangeUserCustomerPerson` use-cases). After checking the assignment, the request is handed
+  over to the Customer module. A customer has at most one person; its type cannot be changed once added.
+- **Authentication:** as above, `UseCase.CUSTOMERS_RETRIEVE_USER_CUSTOMER_PERSON | CUSTOMERS_ADD_USER_CUSTOMER_PERSON | CUSTOMERS_CHANGE_USER_CUSTOMER_PERSON`.
+- **Input (POST, PUT):** `UserCustomerPersonSchemaIn` ([schemas/user/customers/person.py](../app/infrastructure/api/schemas/user/customers/person.py)),
+  the same body as `UserPersonSchemaIn`.
+- **Response:** GET `UserCustomerPersonSchemaOut`, based on `PersonSchemaOut`, `200`. POST and PUT
+  `204 No Content`.
+- **Errors:** the customer errors above, `CUSTOMER_PERSON_NOT_FOUND` (404, GET, PUT), `PERSON_NOT_FOUND` (404, the assigned
+  person's details do not exist), `CUSTOMER_PERSON_ALREADY_EXISTS` (409, POST), `PERSON_TYPE_CHANGE_NOT_ALLOWED` (409, PUT),
+  `ADDRESS_NOT_FOUND`, `ADDRESS_TYPE_NOT_FOUND` (404, POST, PUT), `PERSON_VALIDATION_FAILED`, `PHONE_VALIDATION_FAILED`,
+  `EMAIL_VALIDATION_FAILED` (400).
+
+#### `GET | POST | PUT /api/users/{user_id}/customers/{customer_id}/bank-account`
+
+- **Purpose:** View, add and change the bank account of the user's customer (`RetrieveUserCustomerBankAccount`,
+  `AddUserCustomerBankAccount`, `ChangeUserCustomerBankAccount` use-cases). After checking the assignment, the request is
+  handed over to the Customer module. A customer has at most one bank account.
+- **Authentication:** as above, `UseCase.CUSTOMERS_RETRIEVE_USER_CUSTOMER_BANK_ACCOUNT | CUSTOMERS_ADD_USER_CUSTOMER_BANK_ACCOUNT | CUSTOMERS_CHANGE_USER_CUSTOMER_BANK_ACCOUNT`.
+- **Input (POST, PUT):** `UserCustomerBankAccountSchemaIn` ([schemas/user/customers/bank_account.py](../app/infrastructure/api/schemas/user/customers/bank_account.py)) —
+  `bank_id`, `owner_name`, `account_prefix` (default `000000`), `account_number`, `iban`.
+- **Response:** GET `UserCustomerBankAccountSchemaOut` — `id`, `owner_name`, `account_prefix`, `account_number`, `iban`,
+  `bank`, `200`. POST and PUT `204 No Content`.
+- **Errors:** the customer errors above, `CUSTOMER_BANK_ACCOUNT_NOT_FOUND` (404, GET, PUT), `BANK_ACCOUNT_NOT_FOUND` (404, the
+  assigned bank account does not exist), `CUSTOMER_BANK_ACCOUNT_ALREADY_EXISTS` (409, POST), `BANK_NOT_FOUND` (404),
+  `BANK_ACCOUNT_VALIDATION_FAILED` (400).
 
 ### Modules — `/api/modules`
 

@@ -36,3 +36,6 @@ class PasswordSameAsCurrentError(ApplicationError):
 
 class PasswordConfirmationMismatchError(ApplicationError):
     """Password confirmation does not match the new password."""
+
+class UserCustomerNotFoundError(ApplicationError):
+    """Customer is not assigned to the user."""

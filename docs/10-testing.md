@@ -56,13 +56,13 @@ cookie.
 ### B. Unit
 
 One folder per layer, the tests of one module in its own subfolder
-(`tests/unit/<layer>/<module>/`). The repositories have no tests of their
-own; the use case tests and the E2E tests run them against the test database:
+(`tests/unit/<layer>/<module>/`):
 
 | Folder | Test file | What it checks |
 |--------|-----------|----------------|
 | `tests/unit/domain/<module>` | `test_<entity>.py` | Validation and invariants of the entity |
 | `tests/unit/application/<module>` | `test_<use case group>.py` | One success test per use case, no edge cases |
+| `tests/unit/infrastructure/repositories/<module>` | `test_<repository>.py` | One success test per public method against the test database |
 
 ## Running tests
 

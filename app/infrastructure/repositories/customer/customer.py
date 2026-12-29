@@ -27,6 +27,30 @@ class AlchemyCustomerRepository(BaseAlchemyRepository):
 
         return self._to_entity(customer_model)
 
+    def get_by_ids(self, customer_ids: list[int]) -> list[Customer]:
+        """
+        Get customers by IDs
+
+        Args:
+            customer_ids: Customer IDs
+
+        Returns:
+            Customers ordered by ID, missing ones are left out
+        """
+
+        customer_models = (
+            self.db
+                .query(CustomerModel)
+                .filter(CustomerModel.id.in_(customer_ids))
+                .order_by(CustomerModel.id)
+                .all()
+        )
+
+        return [
+            self._to_entity(customer_model)
+            for customer_model in customer_models
+        ]
+
     def save(self, customer: Customer) -> Customer:
         """
         Save new or existing customer

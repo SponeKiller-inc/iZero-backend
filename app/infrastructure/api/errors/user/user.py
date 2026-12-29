@@ -12,6 +12,7 @@ from app.application.exceptions.user import (
     RegisterLocalError,
     RegisterOauthError,
     UserCannotBeDeletedError,
+    UserCustomerNotFoundError,
     UserDeleteForbiddenError,
     UserNotFoundError,
 )
@@ -57,6 +58,10 @@ USER_ERRORS: dict[type[ApplicationError], tuple[MessageId, int]] = {
     UserCannotBeDeletedError: (
         MessageId.USER_CANNOT_BE_DELETED,
         status.HTTP_409_CONFLICT,
+    ),
+    UserCustomerNotFoundError: (
+        MessageId.USER_CUSTOMER_NOT_FOUND,
+        status.HTTP_404_NOT_FOUND,
     ),
     UserDeleteForbiddenError: (
         MessageId.AUTH_NOT_AUTHORIZED,

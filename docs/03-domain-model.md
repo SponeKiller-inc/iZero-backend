@@ -4,7 +4,7 @@
 
 | Context | Directory | Main concepts |
 |---------|-----------|---------------|
-| Users | `app/domain/users` | User, UserRole, UserModule |
+| Users | `app/domain/users` | User, UserRole, UserModule, UserCustomer |
 | Auth | `app/domain/auth` | Role, RolePermission, PermissionCode |
 | Session | `app/domain/session` | Session, SessionLog, RefreshToken |
 | Modules | `app/domain/modules` | Module, ModuleGroup |
