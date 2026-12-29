@@ -26,4 +26,7 @@ pytest_plugins = [
     "tests.support.seed.fixtures",
     "tests.support.auth.fixtures",
     "tests.support.api.fixtures",
+    "tests.support.contact.fixtures",
+    "tests.support.person.fixtures",
+    "tests.support.customer.fixtures",
 ]

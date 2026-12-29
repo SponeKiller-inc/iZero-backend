@@ -25,7 +25,8 @@ Every layer of a new feature gets its tests. Rules for all of them:
   permissions. The `app_sessions` fixture only directs every database
   session of the application to the transaction of the test.
 - Shared fixtures live in `tests/support/<area>/fixtures.py` (`database`,
-  `seed`, `auth`, `api`), registered in
+  `seed`, `auth`, `api`, and one per module: `contact`, `person`,
+  `customer`), registered in
   `pytest_plugins` of `tests/support/conftest.py`. One fixture does one
   thing. E2E tests use `client` (signed in) or `anonymous_client`.
 - There is no prepared user: before a test that needs one, the user is
@@ -36,7 +37,9 @@ Every layer of a new feature gets its tests. Rules for all of them:
   Exception: states no use case can produce (an expired session, a user
   without a role).
 - A test prepares its data in its own body. A shared fixture is only for
-  what most tests need (database, signed-in user, client).
+  what most tests need (database, signed-in user, client) and for what
+  several test files would otherwise repeat (the use cases of a module).
+  Test data never belongs there, it stays in the test file.
 - Run everything with `pytest`, one folder with `pytest tests/e2e`.
 
 ### A. E2E
@@ -50,7 +53,8 @@ the client only treats the address as https, so that it returns the `sid`
 cookie.
 
 - one success test per endpoint: status code and the response body, no
-  error cases
+  error cases; an endpoint that accepts several person types has one test
+  per type
 
 
 ### B. Unit
@@ -73,16 +77,3 @@ pytest
 pytest --cov=app --cov-report=term-missing
 ```
 
-## Required coverage
-
-- [ ] Password verification and hashing
-- [ ] JWT encode/decode including expiry and malformed tokens
-- [ ] Google id_token verification (mocked)
-- [ ] Session initialization and restoration
-- [ ] Authorization by role and time validity
-- [ ] The `valid_at` filter over tables with validity
-- [ ] Error responses and `message_id` values
-
-## Definition of Done
-
-TODO: define (e.g. every new use case has unit tests, every new endpoint has an API test, migrations verified for both upgrade and downgrade).

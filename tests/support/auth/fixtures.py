@@ -42,11 +42,17 @@ def access_token(anonymous_client, registered_user) -> str:
 
 
 @pytest.fixture
-def authorized(db, access_token):
-    """The use cases are called by the signed-in user."""
-    user_id = JwtAccessTokenGenerator(
+def signed_in_user_id(access_token) -> int:
+    """ID of the signed-in user, read from their access token."""
+    return JwtAccessTokenGenerator(
         SecurityConstants.ACCESS_TOKEN_SECRET_KEY
     ).decode(access_token).user_id
+
+
+@pytest.fixture
+def authorized(db, signed_in_user_id):
+    """The use cases are called by the signed-in user."""
+    user_id = signed_in_user_id
     AuthContext.set(user_id)
     Authenticate(
         AlchemyUserRepository(db),
