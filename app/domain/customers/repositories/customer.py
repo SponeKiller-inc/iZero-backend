@@ -16,6 +16,18 @@ class CustomerRepository(Protocol):
         """
         ...
 
+    def get_by_ids(self, customer_ids: list[int]) -> list[Customer]:
+        """
+        Get customers by IDs
+
+        Args:
+            customer_ids: Customer IDs
+
+        Returns:
+            Customers ordered by ID, missing ones are left out
+        """
+        ...
+
     def save(self, customer: Customer) -> Customer:
         """
         Save new or existing customer

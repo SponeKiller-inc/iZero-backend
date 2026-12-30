@@ -69,7 +69,7 @@ This means: **the endpoint has no say in authorization** — it is impossible to
 
 ### Current `EntityType` values
 
-Defined in [`app/domain/shared/constants/entity_type.py`](../app/domain/shared/constants/entity_type.py): `ADDRESSES`, `USERS`, `AUTH`, `BANK`, `SESSION`, `CUSTOMERS`, `MODULES`.
+Defined in [`app/domain/shared/constants/entity_type.py`](../app/domain/shared/constants/entity_type.py): `ADDRESSES`, `USERS`, `AUTH`, `BANK`, `SESSION`, `CUSTOMERS`, `PERSONS`, `CONTACTS`, `MODULES`.
 
 ### Use cases currently protected by `@authorize`
 

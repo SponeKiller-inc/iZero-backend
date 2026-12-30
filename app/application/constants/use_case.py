@@ -39,6 +39,19 @@ class UseCase(str, Enum):
     CUSTOMERS_ADD_BANK_ACCOUNT = "add_customer_bank_account"
     CUSTOMERS_RETRIEVE_BANK_ACCOUNT = "retrieve_customer_bank_account"
     CUSTOMERS_CHANGE_BANK_ACCOUNT = "change_customer_bank_account"
+    CUSTOMERS_CREATE_USER_CUSTOMER = "create_user_customer"
+    CUSTOMERS_RETRIEVE_USER_CUSTOMERS = "retrieve_user_customers"
+    CUSTOMERS_DELETE_USER_CUSTOMER = "delete_user_customer"
+    CUSTOMERS_ADD_USER_CUSTOMER_PERSON = "add_user_customer_person"
+    CUSTOMERS_RETRIEVE_USER_CUSTOMER_PERSON = "retrieve_user_customer_person"
+    CUSTOMERS_CHANGE_USER_CUSTOMER_PERSON = "change_user_customer_person"
+    CUSTOMERS_ADD_USER_CUSTOMER_BANK_ACCOUNT = "add_user_customer_bank_account"
+    CUSTOMERS_RETRIEVE_USER_CUSTOMER_BANK_ACCOUNT = (
+        "retrieve_user_customer_bank_account"
+    )
+    CUSTOMERS_CHANGE_USER_CUSTOMER_BANK_ACCOUNT = (
+        "change_user_customer_bank_account"
+    )
 
     @classmethod
     def has_member(cls, name: str) -> bool:

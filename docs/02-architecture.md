@@ -34,7 +34,7 @@ app/
 │   ├── constants/
 │   └── exceptions/
 └── infrastructure/
-    ├── api/           # main.py, router.py, endpoints/, middleware/, schemas/, dependency/
+    ├── api/           # main.py, router.py, endpoints/, middleware/, schemas/, dependency/, errors/
     ├── models/        # SQLAlchemy ORM models
     ├── repositories/  # repository implementations (Alchemy*)
     ├── services/      # JWT, hashing, token generators, time

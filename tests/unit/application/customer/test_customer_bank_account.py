@@ -1,17 +1,11 @@
 from dataclasses import replace
 
 import pytest
+from sqlalchemy.orm import Session
 
 from app.application.dto.bank.bank_account import BankAccountIn
 from app.application.dto.customer.customer_bank_account import (
     CustomerBankAccountIn,
-)
-from app.application.use_cases.banks.add_bank_account import AddBankAccount
-from app.application.use_cases.banks.change_bank_account import (
-    ChangeBankAccount,
-)
-from app.application.use_cases.banks.retrieve_bank_account import (
-    RetrieveBankAccount,
 )
 from app.application.use_cases.customers.add_customer_bank_account import (
     AddCustomerBankAccount,
@@ -29,21 +23,15 @@ from app.application.use_cases.customers.retrieve_customer_bank_account import (
     RetrieveCustomerBankAccount,
 )
 from app.infrastructure.repositories.bank.bank import AlchemyBankRepository
-from app.infrastructure.repositories.bank.bank_account import (
-    AlchemyBankAccountRepository,
-)
 from app.infrastructure.repositories.customer.customer import (
     AlchemyCustomerRepository,
-)
-from app.infrastructure.repositories.customer.customer_bank_account import (
-    AlchemyCustomerBankAccountRepository,
 )
 
 pytestmark = pytest.mark.usefixtures("authorized")
 
 
 @pytest.fixture
-def bank_account_in(db) -> BankAccountIn:
+def bank_account_in(db: Session) -> BankAccountIn:
     """Account of Česká spořitelna, a seeded bank."""
     return BankAccountIn(
         bank_id=AlchemyBankRepository(db).get_by_code("0800").id,
@@ -54,54 +42,10 @@ def bank_account_in(db) -> BankAccountIn:
     )
 
 
-@pytest.fixture
-def add_customer_bank_account(db):
-    return AddCustomerBankAccount(
-        AlchemyCustomerBankAccountRepository(db),
-        RetrieveCustomer(AlchemyCustomerRepository(db)),
-        AddBankAccount(
-            AlchemyBankRepository(db),
-            AlchemyBankAccountRepository(db),
-            RetrieveBankAccount(
-                AlchemyBankRepository(db),
-                AlchemyBankAccountRepository(db),
-            ),
-        ),
-    )
-
-
-@pytest.fixture
-def change_customer_bank_account(db):
-    return ChangeCustomerBankAccount(
-        AlchemyCustomerBankAccountRepository(db),
-        RetrieveCustomer(AlchemyCustomerRepository(db)),
-        ChangeBankAccount(
-            AlchemyBankRepository(db),
-            AlchemyBankAccountRepository(db),
-            RetrieveBankAccount(
-                AlchemyBankRepository(db),
-                AlchemyBankAccountRepository(db),
-            ),
-        ),
-    )
-
-
-@pytest.fixture
-def retrieve_customer_bank_account(db):
-    return RetrieveCustomerBankAccount(
-        AlchemyCustomerBankAccountRepository(db),
-        RetrieveCustomer(AlchemyCustomerRepository(db)),
-        RetrieveBankAccount(
-            AlchemyBankRepository(db),
-            AlchemyBankAccountRepository(db),
-        ),
-    )
-
-
 def test_add_customer_bank_account(
-    add_customer_bank_account,
-    bank_account_in,
-    db,
+    add_customer_bank_account: AddCustomerBankAccount,
+    bank_account_in: BankAccountIn,
+    db: Session,
 ):
     customer_repository = AlchemyCustomerRepository(db)
     customer = CreateCustomer(
@@ -119,10 +63,10 @@ def test_add_customer_bank_account(
 
 
 def test_change_customer_bank_account(
-    add_customer_bank_account,
-    change_customer_bank_account,
-    bank_account_in,
-    db,
+    add_customer_bank_account: AddCustomerBankAccount,
+    change_customer_bank_account: ChangeCustomerBankAccount,
+    bank_account_in: BankAccountIn,
+    db: Session,
 ):
     customer_repository = AlchemyCustomerRepository(db)
     customer = CreateCustomer(
@@ -147,10 +91,10 @@ def test_change_customer_bank_account(
 
 
 def test_retrieve_customer_bank_account(
-    add_customer_bank_account,
-    retrieve_customer_bank_account,
-    bank_account_in,
-    db,
+    add_customer_bank_account: AddCustomerBankAccount,
+    retrieve_customer_bank_account: RetrieveCustomerBankAccount,
+    bank_account_in: BankAccountIn,
+    db: Session,
 ):
     customer_repository = AlchemyCustomerRepository(db)
     customer = CreateCustomer(

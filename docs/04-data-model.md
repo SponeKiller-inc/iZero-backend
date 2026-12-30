@@ -27,7 +27,7 @@ Further conventions:
 
 | Area | Tables |
 |------|--------|
-| Users | `users`, `user_roles`, `user_modules`, `user_addresses`, `user_bank_accounts`, `user_persons` |
+| Users | `users`, `user_roles`, `user_modules`, `user_addresses`, `user_bank_accounts`, `user_persons`, `user_customers` (a customer belongs to one user) |
 | Customers | `customers` (`is_active`), `customer_persons`, `customer_bank_accounts` |
 | Authorization | `roles`, `role_permission` |
 | Sessions | `sessions`, `refresh_token`, `session_log` |
