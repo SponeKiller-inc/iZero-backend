@@ -4,9 +4,10 @@
 
 | Folder | What it checks |
 |--------|----------------|
-| `tests/unit/domain` | Validation rules and invariants of the entities and value objects |
-| `tests/unit/application` | The use cases with the real repositories and use cases of other modules against the test database: one success test per action (add, change, retrieve, remove), no edge cases |
-| `tests/e2e` | The HTTP contract: status codes, response bodies, `message_id` values |
+| `tests/unit/domain` | Validation rules of the entities and value objects |
+| `tests/unit/application` | The use cases with the real repositories and use cases of other modules against the test database: one success test per action (add, change, retrieve, remove) and person type, no edge cases |
+| `tests/unit/infrastructure/repositories` | The repositories against the test database: one success test per public method |
+| `tests/e2e` | The HTTP contract: status codes and response bodies |
 
 The tests run against the PostgreSQL database `izero_test` on the server of
 `.env`. At the start of a run it is migrated to the head and seeded, as on a
@@ -16,7 +17,7 @@ deployment; every test runs in a transaction that is rolled back afterwards.
 
 Every layer of a new feature gets its tests. Rules for all of them:
 
-- Every test file holds its own data - no shared test data module. A
+- Every test file holds its own data - no shared test data. A
   test checks the values it defined itself.
 - Repositories and use cases are never replaced by fakes, not even those
   of other modules.
@@ -32,29 +33,22 @@ Every layer of a new feature gets its tests. Rules for all of them:
 - There is no prepared user: before a test that needs one, the user is
   registered (`registered_user`) and signed in (`access_token`) through
   the API.
-- Test data is created the way the application creates it - through the
-  API or a use case, not by writing to the repository or the table.
-  Exception: states no use case can produce (an expired session, a user
-  without a role).
 - A test prepares its data in its own body. A shared fixture is only for
   what most tests need (database, signed-in user, client) and for what
   several test files would otherwise repeat (the use cases of a module).
   Test data never belongs there, it stays in the test file.
-- Run everything with `pytest`, one folder with `pytest tests/e2e`.
 
 ### A. E2E
 
 `tests/e2e/<module>/test_<endpoint group>.py` - the HTTP contract through
 real HTTP requests (`httpx`) to the application served by uvicorn, with the
 real middleware chain, authorization, use cases and repositories.
-Uvicorn runs in a thread of the test run, so the
-requests share the transaction of the test. Port 8000 must be free. TLS is not tested:
-the client only treats the address as https, so that it returns the `sid`
+Uvicorn runs in a thread of the test run, so the requests share the
+transaction of the test. Port 8000 must be free. TLS is not tested: the
+client only treats the address as https, so that it returns the `sid`
 cookie.
 
-- one success test per endpoint: status code and the response body, no
-  error cases; an endpoint that accepts several person types has one test
-  per type
+- one success test per endpoint: status code and the response body
 
 
 ### B. Unit
@@ -64,16 +58,6 @@ One folder per layer, the tests of one module in its own subfolder
 
 | Folder | Test file | What it checks |
 |--------|-----------|----------------|
-| `tests/unit/domain/<module>` | `test_<entity>.py` | Validation and invariants of the entity |
+| `tests/unit/domain/<module>` | `test_<entity>.py` | Validation of the entity |
 | `tests/unit/application/<module>` | `test_<use case group>.py` | One success test per use case, no edge cases |
 | `tests/unit/infrastructure/repositories/<module>` | `test_<repository>.py` | One success test per public method against the test database |
-
-## Running tests
-
-```powershell
-pip install -r requirements-dev.txt
-createdb -U postgres izero_test   # once, the database must exist
-pytest
-pytest --cov=app --cov-report=term-missing
-```
-

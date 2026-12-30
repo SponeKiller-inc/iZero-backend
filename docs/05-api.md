@@ -112,7 +112,7 @@ Template for each endpoint:
 
 ---
 
-### Users — `/api/user`
+### Users — `/api/users`
 
 TODO: document the endpoints in [endpoints/user](../app/infrastructure/api/endpoints/user)
 
