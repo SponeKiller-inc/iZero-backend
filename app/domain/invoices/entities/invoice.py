@@ -22,7 +22,7 @@ class Invoice:
         issue_date: The date the invoice is issued.
         send_date: The date the invoice is sent; equals the issue date.
         due_date: The date the invoice is due.
-        currency_id: The ID of the currency of the invoice.
+        currency: The ISO 4217 code of the currency of the invoice, e.g. CZK.
         total_excl_vat: Sum of the line totals excluding VAT.
         total_vat: Sum of the VAT amounts of the lines.
         amount_to_pay: Sum of the line totals including VAT.
@@ -37,7 +37,7 @@ class Invoice:
         issue_date: date,
         send_date: date,
         due_date: date,
-        currency_id: int,
+        currency: str,
         total_excl_vat: Decimal,
         total_vat: Decimal,
         amount_to_pay: Decimal,
@@ -49,7 +49,7 @@ class Invoice:
         self.issue_date = issue_date
         self.send_date = send_date
         self.due_date = due_date
-        self.currency_id = currency_id
+        self.currency = currency
         self.total_excl_vat = total_excl_vat
         self.total_vat = total_vat
         self.amount_to_pay = amount_to_pay
@@ -95,7 +95,7 @@ class Invoice:
             issue_date=issue_date,
             send_date=issue_date,
             due_date=due_date,
-            currency_id=currency.id,
+            currency=currency.code.value,
             total_excl_vat=Decimal(0),
             total_vat=Decimal(0),
             amount_to_pay=Decimal(0),

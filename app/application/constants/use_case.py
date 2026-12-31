@@ -49,9 +49,18 @@ class UseCase(str, Enum):
     CUSTOMERS_RETRIEVE_USER_CUSTOMER_BANK_ACCOUNT = (
         "retrieve_user_customer_bank_account"
     )
+    CUSTOMERS_VERIFY_USER_CUSTOMER = "verify_user_customer"
     CUSTOMERS_CHANGE_USER_CUSTOMER_BANK_ACCOUNT = (
         "change_user_customer_bank_account"
     )
+    INVOICES_CREATE = "create_invoice"
+    INVOICES_RETRIEVE = "retrieve_invoice"
+    INVOICES_RETRIEVE_DOCUMENT = "retrieve_invoice_document"
+    INVOICES_RETRIEVE_USER_INVOICES = "retrieve_user_invoices"
+    INVOICES_RETRIEVE_CUSTOMER_INVOICES = "retrieve_customer_invoices"
+    INVOICES_RETRIEVE_VAT_RATES = "retrieve_vat_rates"
+    INVOICES_RETRIEVE_CURRENCIES = "retrieve_currencies"
+    INVOICES_BUILD_PARTY = "build_invoice_party"
 
     @classmethod
     def has_member(cls, name: str) -> bool:

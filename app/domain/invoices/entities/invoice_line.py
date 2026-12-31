@@ -19,7 +19,7 @@ class InvoiceLine:
         quantity: The billed quantity.
         unit: The unit of the quantity, if any.
         unit_price: The price of one unit excluding VAT.
-        vat_rate_id: The ID of the VAT rate of the line.
+        vat_rate: The VAT rate of the line in percent.
         total_excl_vat: The line total excluding VAT.
         vat_amount: The VAT amount of the line.
         total_incl_vat: The line total including VAT.
@@ -33,7 +33,7 @@ class InvoiceLine:
         quantity: Decimal,
         unit: str | None,
         unit_price: Decimal,
-        vat_rate_id: int,
+        vat_rate: Decimal,
         total_excl_vat: Decimal,
         vat_amount: Decimal,
         total_incl_vat: Decimal,
@@ -44,7 +44,7 @@ class InvoiceLine:
         self.quantity = quantity
         self.unit = unit
         self.unit_price = unit_price
-        self.vat_rate_id = vat_rate_id
+        self.vat_rate = vat_rate
         self.total_excl_vat = total_excl_vat
         self.vat_amount = vat_amount
         self.total_incl_vat = total_incl_vat
@@ -89,7 +89,7 @@ class InvoiceLine:
             quantity=quantity,
             unit=unit,
             unit_price=unit_price,
-            vat_rate_id=vat_rate.id,
+            vat_rate=vat_rate.rate,
             total_excl_vat=total_excl_vat,
             vat_amount=vat_amount,
             total_incl_vat=total_incl_vat,

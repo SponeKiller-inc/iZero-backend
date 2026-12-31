@@ -8,6 +8,7 @@ from app.application.use_cases.persons.retrieve_person_addresses import (
 )
 from app.domain.persons.repositories.natural_person import NaturalPersonRepository
 from app.domain.persons.repositories.person_title import PersonTitleRepository
+from app.domain.persons.services.full_name import full_name
 from app.domain.shared.constants.entity_type import EntityType
 from app.domain.shared.constants.title_type import TITLE_PREFIX_NAME, TITLE_SUFFIX_NAME
 from app.domain.shared.repositories.email import EmailRepository
@@ -77,13 +78,29 @@ class RetrieveNaturalPerson:
         phone_prefix = self.phone_prefix_repository.get(phone.phone_prefix_id) if phone else None
         email = self.email_repository.get(natural_person.email_id) if natural_person.email_id is not None else None
         addresses = self.retrieve_person_addresses.execute(person_id)
+        prefix_titles = [
+            title.name
+            for title in titles
+            if title.title_type == TITLE_PREFIX_NAME
+        ]
+        suffix_titles = [
+            title.name
+            for title in titles
+            if title.title_type == TITLE_SUFFIX_NAME
+        ]
 
         return NaturalPersonOut(
             first_name=natural_person.first_name,
             last_name=natural_person.last_name,
             date_of_birth=natural_person.date_of_birth,
-            prefix_titles=[title.name for title in titles if title.title_type == TITLE_PREFIX_NAME],
-            suffix_titles=[title.name for title in titles if title.title_type == TITLE_SUFFIX_NAME],
+            prefix_titles=prefix_titles,
+            suffix_titles=suffix_titles,
+            full_name=full_name(
+                natural_person.first_name,
+                natural_person.last_name,
+                prefix_titles,
+                suffix_titles,
+            ),
             phone_prefix_id=phone_prefix.id if phone_prefix else None,
             phone_prefix=phone_prefix.prefix if phone_prefix else None,
             phone_number=phone.number.value if phone else None,

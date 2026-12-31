@@ -43,5 +43,6 @@ class RetrieveAddress:
             city=address.city,
             postal_code=address.postal_code,
             country_id=address.country_id,
+            full_street=address.full_street,
         )
 
