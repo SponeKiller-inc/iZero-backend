@@ -67,9 +67,5 @@ class InvoiceRepository(Protocol):
 
         Returns:
             Saved invoice entity
-
-        Raises:
-            InvoiceNumberTakenError: If the user already has an invoice of
-                the number
         """
         ...
