@@ -69,13 +69,21 @@ This means: **the endpoint has no say in authorization** — it is impossible to
 
 ### Current `EntityType` values
 
-Defined in [`app/domain/shared/constants/entity_type.py`](../app/domain/shared/constants/entity_type.py): `ADDRESSES`, `USERS`, `AUTH`, `BANK`, `SESSION`, `CUSTOMERS`, `PERSONS`, `CONTACTS`, `MODULES`.
+Defined in [`app/domain/shared/constants/entity_type.py`](../app/domain/shared/constants/entity_type.py): `ADDRESSES`, `USERS`, `AUTH`, `BANK`, `SESSION`, `CUSTOMERS`, `PERSONS`, `CONTACTS`, `MODULES`, `INVOICES`.
 
 ### Use cases currently protected by `@authorize`
 
 | Use case | `EntityType` | `UseCase` |
 |----------|--------------|-----------|
 | [`AssignRolePermission`](../app/application/use_cases/auth/assign_role_permission.py) | `AUTH` | `AUTH_ASSIGN_ROLE_PERMISSION` |
+| [`CreateInvoice`](../app/application/use_cases/invoices/create_invoice.py) | `INVOICES` | `INVOICES_CREATE` |
+| [`RetrieveInvoice`](../app/application/use_cases/invoices/retrieve_invoice.py) | `INVOICES` | `INVOICES_RETRIEVE` |
+| [`RetrieveInvoiceDocument`](../app/application/use_cases/invoices/retrieve_invoice_document.py) | `INVOICES` | `INVOICES_RETRIEVE_DOCUMENT` |
+| [`RetrieveUserInvoices`](../app/application/use_cases/invoices/retrieve_user_invoices.py) | `INVOICES` | `INVOICES_RETRIEVE_USER_INVOICES` |
+| [`RetrieveCustomerInvoices`](../app/application/use_cases/invoices/retrieve_customer_invoices.py) | `INVOICES` | `INVOICES_RETRIEVE_CUSTOMER_INVOICES` |
+| [`RetrieveVatRates`](../app/application/use_cases/lookup/retrieve_vat_rates.py) | `INVOICES` | `INVOICES_RETRIEVE_VAT_RATES` |
+| [`RetrieveCurrencies`](../app/application/use_cases/lookup/retrieve_currencies.py) | `INVOICES` | `INVOICES_RETRIEVE_CURRENCIES` |
+| [`BuildInvoiceParty`](../app/application/use_cases/invoices/build_invoice_party.py) | `INVOICES` | `INVOICES_BUILD_PARTY` |
 | [`AssignModule`](../app/application/use_cases/users/assign_module.py) | `USERS` | `USERS_ASSIGN_MODULE` |
 | [`RetrieveModules`](../app/application/use_cases/users/retrieve_modules.py) | `USERS` | `USERS_RETRIEVE_MODULE` |
 | [`DeleteUser`](../app/application/use_cases/users/delete_user.py) | `USERS` | `USERS_DELETE` |

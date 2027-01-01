@@ -74,6 +74,12 @@ Defined in [schemas/message_id.py](../app/infrastructure/api/schemas/message_id.
 | 7000004 | `PERSON_VALIDATION_FAILED` | Person details violate the person rules (`PersonValidationError` — invalid IČO or VAT ID, empty name, age under 18, unknown title or legal form, VAT payer without VAT ID) |
 | 8000001 | `PHONE_VALIDATION_FAILED` | Phone violates the phone rules (`PhoneValidationError` — incomplete phone, unknown calling code, number that is not a Czech 9-digit number) |
 | 8010001 | `EMAIL_VALIDATION_FAILED` | E-mail address has invalid format (`EmailValidationError`) |
+| 1100001 | `INVOICE_NOT_FOUND` | User has no invoice of the number |
+| 1100002 | `INVOICE_VALIDATION_FAILED` | Invoice violates the invoice rules (no line, dates, quantity, unit price, length of a value) |
+| 1100003 | `INVOICE_SUPPLIER_INCOMPLETE` | User has no person or bank account |
+| 1100005 | `INVOICE_DOCUMENT_FAILED` | Print Module did not produce the document |
+| 1101001 | `VAT_RATE_NOT_FOUND` | VAT rate is not in the catalogue |
+| 1102001 | `CURRENCY_NOT_FOUND` | Currency is not in the catalogue |
 | 9000001 | `SYSTEM_INTERNAL_FAIL` | Unexpected server error |
 
 When adding a new code, add a row to this table.
@@ -97,6 +103,7 @@ The token endpoints are the exception: they catch their errors and raise `HTTPEx
 | 409 | Conflict with the current state (e.g. duplicate user, protected user) |
 | 422 | Pydantic validation error |
 | 500 | Unexpected error (reported to Sentry) |
+| 502 | External service failed |
 
 ## Endpoints
 
@@ -216,6 +223,19 @@ TODO: document the endpoints in [endpoints/user](../app/infrastructure/api/endpo
   assigned bank account does not exist), `CUSTOMER_BANK_ACCOUNT_ALREADY_EXISTS` (409, POST), `BANK_NOT_FOUND` (404),
   `BANK_ACCOUNT_VALIDATION_FAILED` (400).
 
+#### Invoices — `/api/users/{user_id}/invoices`
+
+Amounts are returned as JSON strings with two decimal places. `user_id` must be the authenticated caller
+(`AUTH_NOT_AUTHORIZED`, 403). All use-cases are protected by `EntityType.INVOICES`. An invoice cannot be changed.
+
+| Endpoint | Response | Errors |
+|----------|----------|--------|
+| `POST /{user_id}/invoices` | `201`, `number` | `INVOICE_VALIDATION_FAILED` (400), `USER_CUSTOMER_NOT_FOUND`, `CUSTOMER_NOT_FOUND`, `CUSTOMER_PERSON_NOT_FOUND`, `PERSON_NOT_FOUND`, `BANK_ACCOUNT_NOT_FOUND`, `BANK_NOT_FOUND`, `CURRENCY_NOT_FOUND`, `VAT_RATE_NOT_FOUND` (404), `CUSTOMER_INACTIVE`, `INVOICE_SUPPLIER_INCOMPLETE` (409) |
+| `GET /{user_id}/invoices` | `200`, list of `number`, `issue_date`, `due_date`, newest first | none besides auth |
+| `GET /{user_id}/customers/{customer_id}/invoices` | same as above | `USER_CUSTOMER_NOT_FOUND` (404) |
+| `GET /{user_id}/invoices/{number}` | `200`, `InvoiceSchemaOut` | `INVOICE_NOT_FOUND` (404) |
+| `GET /{user_id}/invoices/{number}/document` | `200`, `application/pdf` | `INVOICE_NOT_FOUND` (404), `INVOICE_DOCUMENT_FAILED` (502) |
+
 ### Modules — `/api/modules`
 
 Implemented in [endpoints/module](../app/infrastructure/api/endpoints/module), use-cases in
@@ -267,6 +287,13 @@ Implemented in [endpoints/lookup](../app/infrastructure/api/endpoints/lookup), u
 - **Authentication:** authenticated, `@authorize(EntityType.CONTACTS, UseCase.CONTACTS_RETRIEVE_PHONE_PREFIXES)`.
 - **Input:** none.
 - **Response:** `ResponseContainer[list[PhonePrefixSchemaOut]]` ([schemas/lookup/phone_prefix.py](../app/infrastructure/api/schemas/lookup/phone_prefix.py)) — `id`, `prefix`, `country_id`; ordered by prefix; `200 OK`.
+- **Errors:** none besides auth.
+
+#### `GET /api/lookups/vat-rates`, `GET /api/lookups/currencies`
+
+- **Purpose:** Retrieve the seeded VAT rates and currency codes (values only, without IDs).
+- **Authentication:** authenticated, `@authorize(EntityType.INVOICES, UseCase.INVOICES_RETRIEVE_VAT_RATES | INVOICES_RETRIEVE_CURRENCIES)`.
+- **Response:** `200 OK`.
 - **Errors:** none besides auth.
 
 ### Tokens — `/api/auth/token`

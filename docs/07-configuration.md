@@ -53,6 +53,13 @@ Shared by both the outbound audit (external calls made via `requests`, see [http
 
 Retries are handled by the generic [`call_with_retries`](../app/infrastructure/providers/http_retry.py) helper, shared by any infrastructure provider that needs to retry an outbound `requests` call.
 
+## Print Module
+
+| Variable | Type | Description |
+|----------|------|-------------|
+| `PRINT_MODULE_URL` | str | URL of the Print Module service without `/api` (default: `http://localhost:8001`) |
+| `PRINT_MODULE_REQUEST_TIMEOUT_SECONDS` | int | Timeout in seconds for printing one document (default: `30`) |
+
 ## `.env` template
 
 TODO: keep a `.env.example` file in the repository with the same list of keys and empty values.

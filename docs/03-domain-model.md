@@ -12,6 +12,7 @@
 | Persons | `app/domain/persons` | Person, NaturalPerson, Entrepreneur, Company |
 | Addresses | `app/domain/addresses` | Address, AddressType |
 | Bank | `app/domain/bank` | Bank, BankAccount |
+| Invoices | `app/domain/invoices` | Invoice, InvoiceLine, VatRate, Currency |
 | Shared | `app/domain/shared` | ValidityPeriod, Title (academic title catalogue), identification (RegistrationNumber, VatNumber) and contact (Phone, Email) value objects |
 
 Entities and value objects live under `entities/` and `value_objects/` in each context; domain rules are enforced inside the entities themselves rather than documented separately here.

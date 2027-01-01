@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     ruian_request_timeout_seconds: int
     ruian_max_retries: int = 3
     ruian_retry_backoff_seconds: float = 2.0
+    print_module_url: str
+    print_module_request_timeout_seconds: int = 30
     
 
     model_config = SettingsConfigDict(env_file=".env",

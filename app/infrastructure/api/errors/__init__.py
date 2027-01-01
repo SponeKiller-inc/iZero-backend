@@ -1,5 +1,8 @@
 from app.application.exceptions.base import ApplicationError
 from app.infrastructure.api.errors.address.address import ADDRESS_ERRORS
+from app.infrastructure.api.errors.invoice.invoice import INVOICE_ERRORS
+from app.infrastructure.api.errors.lookup.currency import CURRENCY_ERRORS
+from app.infrastructure.api.errors.lookup.vat_rate import VAT_RATE_ERRORS
 from app.infrastructure.api.errors.module.module import MODULE_ERRORS
 from app.infrastructure.api.errors.user.bank_account import BANK_ACCOUNT_ERRORS
 from app.infrastructure.api.errors.user.customer import CUSTOMER_ERRORS
@@ -14,6 +17,9 @@ APPLICATION_ERRORS: dict[type[ApplicationError], tuple[MessageId, int]] = {
     **MODULE_ERRORS,
     **BANK_ACCOUNT_ERRORS,
     **CUSTOMER_ERRORS,
+    **INVOICE_ERRORS,
+    **CURRENCY_ERRORS,
+    **VAT_RATE_ERRORS,
     **PERSON_ERRORS,
     **USER_ERRORS,
 }
