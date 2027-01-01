@@ -74,13 +74,16 @@ class InvoiceLine:
             The newly created invoice line.
 
         Raises:
-            InvoiceValidationError: Input data validation
+            InvoiceValidationError: Input data validation, or the line total
+                has more than 12 digits
         """
         cls._validate(description, unit, quantity, unit_price)
 
         total_excl_vat = round_amount(quantity * unit_price)
         vat_amount = round_amount(total_excl_vat * vat_rate.rate / 100)
         total_incl_vat = total_excl_vat + vat_amount
+
+        cls._validate_post(total_incl_vat)
 
         return cls(
             id=None,
@@ -135,4 +138,21 @@ class InvoiceLine:
             InvoiceValidationError,
             max_length=12,
             min_value=Decimal(0),
+        )
+
+    @staticmethod
+    def _validate_post(total_incl_vat: Decimal) -> None:
+        """
+        Validates the totals calculated by `create`; the total excluding VAT
+        and the VAT amount are at most the total including VAT, so they fit
+        their place too.
+
+        Raises:
+            InvoiceValidationError: If the line total has more than 12 digits
+        """
+        validate_decimal(
+            "Line total",
+            total_incl_vat,
+            InvoiceValidationError,
+            max_length=12,
         )

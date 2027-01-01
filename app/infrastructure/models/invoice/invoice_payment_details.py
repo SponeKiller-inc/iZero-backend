@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.database.base import Base
@@ -12,7 +12,7 @@ class InvoicePaymentDetailsModel(Base):
         ForeignKey("invoices.id", ondelete="CASCADE"),
         unique=True,
     )
-    bank_name: Mapped[str] = mapped_column(String(100))
+    bank_name: Mapped[str] = mapped_column(Text)
     account_prefix: Mapped[str] = mapped_column(String(6))
     account_number: Mapped[str] = mapped_column(String(10))
     bank_code: Mapped[str] = mapped_column(String(4))

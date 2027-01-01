@@ -43,16 +43,17 @@ class RetrieveInvoiceDocument:
         """
         invoice = self.retrieve_invoice.execute(user_id, number)
 
+        # The invoice keeps the texts whole, the printed document has limits
         supplier, customer = (
             {
-                "name": party.name,
+                "name": party.name[:100],
                 "company_id": party.registration_number,
                 "vat_id": party.vat_number,
                 "address": {
-                    "street": party.address.street,
-                    "city": party.address.city,
+                    "street": party.address.street[:100],
+                    "city": party.address.city[:100],
                     "postal_code": party.address.postal_code,
-                    "country": party.address.country,
+                    "country": party.address.country[:50],
                 },
             }
             for party in (invoice.supplier, invoice.buyer)

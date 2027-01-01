@@ -7,4 +7,6 @@ def test_currencies_are_retrieved(client: Client):
     response = client.get("/api/lookups/currencies")
 
     assert response.status_code == 200
-    assert response.json()["data"] == sorted(CURRENCIES)
+    assert [
+        currency["code"] for currency in response.json()["data"]
+    ] == sorted(CURRENCIES)

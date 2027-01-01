@@ -291,9 +291,9 @@ Implemented in [endpoints/lookup](../app/infrastructure/api/endpoints/lookup), u
 
 #### `GET /api/lookups/vat-rates`, `GET /api/lookups/currencies`
 
-- **Purpose:** Retrieve the seeded VAT rates and currency codes (values only, without IDs).
+- **Purpose:** Retrieve the seeded VAT rates and currencies; their IDs are sent as `vat_rate_id` and `currency_id` when an invoice is created.
 - **Authentication:** authenticated, `@authorize(EntityType.INVOICES, UseCase.INVOICES_RETRIEVE_VAT_RATES | INVOICES_RETRIEVE_CURRENCIES)`.
-- **Response:** `200 OK`.
+- **Response:** `ResponseContainer[list[VatRateSchemaOut]]` ([schemas/lookup/vat_rate.py](../app/infrastructure/api/schemas/lookup/vat_rate.py)) — `id`, `rate`, ordered from the highest rate; `ResponseContainer[list[CurrencySchemaOut]]` ([schemas/lookup/currency.py](../app/infrastructure/api/schemas/lookup/currency.py)) — `id`, `code`, ordered by code; `200 OK`.
 - **Errors:** none besides auth.
 
 ### Tokens — `/api/auth/token`
