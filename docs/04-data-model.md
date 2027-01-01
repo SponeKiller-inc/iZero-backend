@@ -35,6 +35,7 @@ Further conventions:
 | Persons | `persons`, `natural_persons`, `entrepreneurs`, `companies`, `person_titles`, `person_addresses`, `legal_forms` |
 | Addresses | `addresses`, `address_types`, `countries` |
 | Banks | `banks`, `bank_accounts` |
+| Invoices | `invoices`, `invoice_suppliers`, `invoice_buyers`, `invoice_payment_details`, `invoice_lines`, `vat_rates`, `currencies` |
 | Contacts | `emails`, `phones` (calling code + national number), `phone_prefixes` |
 | Titles | `titles` (catalogue of academic titles, prefix and suffix ones) |
 | Observability | `external_request_log`, `external_response_log`, `internal_request_log`, `internal_response_log` |

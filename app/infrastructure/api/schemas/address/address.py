@@ -14,5 +14,5 @@ class AddressSchemaOut(BaseModel):
     orientation_number_letter: str | None
     district: str | None
     city: str
-    postal_code: int
+    postal_code: str
     country_id: int

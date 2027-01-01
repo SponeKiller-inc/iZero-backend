@@ -26,6 +26,7 @@ class NaturalPersonOut:
     date_of_birth: date
     prefix_titles: list[str]
     suffix_titles: list[str]
+    full_name: str
     phone_prefix_id: int | None
     phone_prefix: str | None
     phone_number: str | None

@@ -15,7 +15,7 @@ os.environ.update({
     ),
     "RUIAN_PAGE_SIZE": "2000",
     "RUIAN_REQUEST_TIMEOUT_SECONDS": "30",
-    "PRINT_MODULE_URL": "http://print.invalid",
+    "PRINT_MODULE_URL": "http://localhost:8001",
     "AUTH_SECRET": "test",
     "ACCESS_TOKEN_SECRET_KEY": "test",
     "ADMIN_PASSWORD": "test",
@@ -26,7 +26,4 @@ pytest_plugins = [
     "tests.support.seed.fixtures",
     "tests.support.auth.fixtures",
     "tests.support.api.fixtures",
-    "tests.support.contact.fixtures",
-    "tests.support.person.fixtures",
-    "tests.support.customer.fixtures",
 ]

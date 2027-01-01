@@ -12,6 +12,7 @@ class EntityType(StrEnum):
     PERSONS = "persons"
     CONTACTS = "contacts"
     MODULES = "modules"
+    INVOICES = "invoices"
 
     @classmethod
     def has_member(cls, name: str) -> bool:

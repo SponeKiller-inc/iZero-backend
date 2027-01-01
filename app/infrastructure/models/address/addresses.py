@@ -15,7 +15,7 @@ class AddressModel(Base):
     orientation_number_letter: Mapped[str | None] = mapped_column(String(1))
     district: Mapped[str | None] = mapped_column(String(48))
     city: Mapped[str] = mapped_column(String(48))
-    postal_code: Mapped[int] = mapped_column()
+    postal_code: Mapped[str] = mapped_column(String(5))
     country_id: Mapped[int] = mapped_column(ForeignKey("countries.id"))
 
     __table_args__ = (

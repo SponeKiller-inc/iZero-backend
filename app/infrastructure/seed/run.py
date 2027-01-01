@@ -10,6 +10,9 @@ from app.application.use_cases.seed.seed_default_banks import SeedDefaultBanks
 from app.application.use_cases.seed.seed_default_countries import (
     SeedDefaultCountries,
 )
+from app.application.use_cases.seed.seed_default_currencies import (
+    SeedDefaultCurrencies,
+)
 from app.application.use_cases.seed.seed_default_legal_forms import (
     SeedDefaultLegalForms,
 )
@@ -21,6 +24,9 @@ from app.application.use_cases.seed.seed_default_role_permissions import (
 )
 from app.application.use_cases.seed.seed_default_roles import SeedDefaultRoles
 from app.application.use_cases.seed.seed_default_titles import SeedDefaultTitles
+from app.application.use_cases.seed.seed_default_vat_rates import (
+    SeedDefaultVatRates,
+)
 from app.infrastructure.config import settings
 from app.infrastructure.database.session import db_session
 from app.infrastructure.providers.ruian_address import RUIANAddressProvider
@@ -33,12 +39,18 @@ from app.infrastructure.repositories.auth.role_permission import (
     AlchemyRolePermissionRepository,
 )
 from app.infrastructure.repositories.bank.bank import AlchemyBankRepository
+from app.infrastructure.repositories.lookup.currency import (
+    AlchemyCurrencyRepository,
+)
 from app.infrastructure.repositories.lookup.legal_form import AlchemyLegalFormRepository
 from app.infrastructure.repositories.lookup.phone_prefix import (
     AlchemyPhonePrefixRepository,
 )
 from app.infrastructure.repositories.lookup.role import AlchemyRoleRepository
 from app.infrastructure.repositories.lookup.title import AlchemyTitleRepository
+from app.infrastructure.repositories.lookup.vat_rate import (
+    AlchemyVatRateRepository,
+)
 from app.infrastructure.repositories.user.user import AlchemyUserRepository
 from app.infrastructure.repositories.user.user_role import AlchemyUserRoleRepository
 from app.infrastructure.services.passlib_password_hasher import PasslibPasswordHasher
@@ -58,6 +70,8 @@ def run() -> None:
         SeedDefaultRoles(AlchemyRoleRepository(db)).execute()
         SeedDefaultTitles(AlchemyTitleRepository(db)).execute()
         SeedDefaultLegalForms(AlchemyLegalFormRepository(db)).execute()
+        SeedDefaultVatRates(AlchemyVatRateRepository(db)).execute()
+        SeedDefaultCurrencies(AlchemyCurrencyRepository(db)).execute()
         SeedDefaultCountries(AlchemyCountryRepository(db)).execute()
         SeedDefaultAddressTypes(AlchemyAddressTypeRepository(db)).execute()
         SeedDefaultPhonePrefixes(

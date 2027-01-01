@@ -26,7 +26,7 @@ class Address:
         building_number: str,
         district: str | None,
         city: str,
-        postal_code: int,
+        postal_code: str,
         country_id: int,
         street: str | None = None,
         orientation_number: str | None = None,
@@ -43,6 +43,21 @@ class Address:
         self.postal_code = postal_code
         self.country_id = country_id
 
+    @property
+    def full_street(self) -> str:
+        """
+        The street with the building and orientation numbers.
+        """
+        full_street = f"{self.street or self.city} {self.building_number}"
+
+        if self.orientation_number:
+            full_street += (
+                f"/{self.orientation_number}"
+                f"{self.orientation_number_letter or ''}"
+            )
+
+        return full_street
+
     @classmethod
     def create(
         cls,
@@ -50,7 +65,7 @@ class Address:
         building_number: str,
         district: str | None,
         city: str,
-        postal_code: int,
+        postal_code: str,
         country_id: int,
         street: str | None = None,
         orientation_number: str | None = None,
@@ -76,7 +91,7 @@ class Address:
 
         Raises:
             ValueError: If building_number or city is empty/blank, district
-                is given but blank, or postal_code is not a valid 5-digit value.
+                is given but blank, or postal_code is not 5 digits.
         """
         cls._validate(building_number, district, city, postal_code)
 
@@ -98,7 +113,7 @@ class Address:
         building_number: str,
         district: str | None,
         city: str,
-        postal_code: int,
+        postal_code: str,
         street: str | None = None,
         orientation_number: str | None = None,
         orientation_number_letter: str | None = None,
@@ -118,7 +133,7 @@ class Address:
 
         Raises:
             ValueError: If building_number or city is empty/blank, district
-                is given but blank, or postal_code is not a valid 5-digit value.
+                is given but blank, or postal_code is not 5 digits.
         """
         self._validate(building_number, district, city, postal_code)
 
@@ -132,14 +147,14 @@ class Address:
 
     @staticmethod
     def _validate(
-        building_number: str, district: str | None, city: str, postal_code: int
+        building_number: str, district: str | None, city: str, postal_code: str
     ) -> None:
         """
         Validates the fields shared by `create` and `update`.
 
         Raises:
             ValueError: If building_number or city is empty/blank, district
-                is given but blank, or postal_code is not a valid 5-digit value.
+                is given but blank, or postal_code is not 5 digits.
         """
         if not building_number or not building_number.strip():
             raise ValueError("Address's building number must be a non-empty string.")
@@ -147,5 +162,5 @@ class Address:
             raise ValueError("Address's district must be a non-empty string, if given.")
         if not city or not city.strip():
             raise ValueError("Address's city must be a non-empty string.")
-        if not 0 <= postal_code <= 99999:
-            raise ValueError("Address's postal code must be a 5-digit number.")
+        if len(postal_code) != 5 or not postal_code.isdigit():
+            raise ValueError("Address's postal code must be 5 digits.")

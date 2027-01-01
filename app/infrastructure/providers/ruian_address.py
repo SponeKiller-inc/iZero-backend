@@ -180,13 +180,12 @@ class RUIANAddressProvider:
         The district is left empty when the text doesn't contain one.
         """
         parts = [part.strip() for part in attrs["adresa"].split(",")]
-        postal_code = attrs["psc"]
+        postal_code = str(attrs["psc"])
 
         city_part = parts[-1]
-        postal_code_str = str(postal_code)
         city = (
-            city_part[len(postal_code_str):].strip()
-            if city_part.startswith(postal_code_str)
+            city_part[len(postal_code):].strip()
+            if city_part.startswith(postal_code)
             else city_part
         )
 
